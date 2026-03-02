@@ -1,6 +1,6 @@
 import unittest
 
-from analysis.autonomy.core.integration import AutonomyCoordinator
+from core.integration import AutonomyCoordinator
 
 
 class InterventionIntegrationTests(unittest.IsolatedAsyncioTestCase):

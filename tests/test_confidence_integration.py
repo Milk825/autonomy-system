@@ -2,8 +2,8 @@ import math
 import time
 import unittest
 
-from analysis.autonomy.core.integration import AutonomyCoordinator, ConfidenceScorer
-from analysis.autonomy.core.preflight import PreflightChecker
+from core.integration import AutonomyCoordinator, ConfidenceScorer
+from core.preflight import PreflightChecker
 
 
 class ConfidenceScorerTests(unittest.TestCase):

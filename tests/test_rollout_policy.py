@@ -1,6 +1,6 @@
 import unittest
 
-from analysis.autonomy.core.rollout import RolloutTracker
+from core.rollout import RolloutTracker
 
 
 class RolloutPolicyTests(unittest.TestCase):

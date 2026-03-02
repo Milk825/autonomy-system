@@ -7,9 +7,9 @@ from collections import deque
 from dataclasses import dataclass
 from typing import Any, Deque, Dict, List, Optional, Tuple
 
-from analysis.adaptive.engine import AdaptiveBehaviorEngine
-from analysis.health.monitor import HealthMonitor
-from analysis.interventions.engine import InterventionEngine, InterventionPriority, InterventionRecord
+from adaptive.engine import AdaptiveBehaviorEngine
+from health.monitor import HealthMonitor
+from interventions.engine import InterventionEngine, InterventionPriority, InterventionRecord
 
 from .auto_reflection import AutoReflectionEngine
 from .communication import CommunicationPolicy

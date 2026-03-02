@@ -1,49 +1,54 @@
-# Autonomy Troubleshooting
+# Troubleshooting
 
-## `telemetry autonomy status` fails with socket error
+## Common Issues
 
-- Ensure bridge is running:
-  ```bash
-  python3 analysis/autonomy/bridge.py
-  ```
-- Confirm socket path matches CLI `--socket-path`.
+### ImportError: No module named 'analysis.adaptive'
 
-## Mode switch returns conflict (`status: 409`)
+**Cause:** Missing analysis modules or incorrect Python path.
 
-Rollout gates blocked escalation. Check:
-- `telemetry autonomy status` → `autonomy.rollout`
-- `telemetry autonomy calibration`
-
-Typical blockers:
-- p95 overhead >= 10ms
-- prompt rate > 1/3 in suggest
-- override rate > 20% in suggest
-- insufficient calibration data or Brier degradation
-
-If intentionally overriding for controlled testing:
+**Fix:**
 ```bash
-python3 -m analysis.cli telemetry autonomy mode active --force
+cd /path/to/reflex
+pip install -e .
 ```
 
-## Too many proactive prompts
+### ImportError: No module named 'analysis.health'
 
-The communication policy throttles non-critical prompts to <=1 every 3 turns.
-If you still see more prompts:
-- verify calls include stable session keys
-- inspect `communication` block in `before_action` responses
-- ensure repeated warning signatures are not being changed unnecessarily
+**Cause:** Same as above - missing health monitor module.
 
-## Reflection completion message missing
+**Fix:** Same as above.
 
-`completion_message` is only emitted when reflection produced at least one lesson candidate with text.
+### Bridge fails to start with "Address already in use"
 
-## Performance regressions
+**Cause:** Stale socket file from previous run.
 
-Run:
+**Fix:**
 ```bash
-python3 -m unittest analysis.autonomy.tests.test_performance_regression -v
+rm /tmp/openclaw-reflex.sock  # or your configured socket path
+python -m core.bridge
 ```
 
-If p95 exceeds target:
-- look for heavy sync operations in `before_action`
-- verify no blocking file/network calls were added to hot path
+### Bridge fails to start with permission denied
+
+**Cause:** Socket path in directory without write permissions.
+
+**Fix:** Use /tmp/ or your home directory:
+```bash
+python -m core.bridge --socket-path ~/reflex.sock
+```
+
+### Tests fail with import errors
+
+**Cause:** Tests import from `analysis.autonomy.core` but package structure changed.
+
+**Fix:** Install package in editable mode:
+```bash
+cd reflex
+pip install -e .
+python -m pytest tests/ -v
+```
+
+## Getting Help
+
+- Check [GitHub Issues](https://github.com/Milk825/reflex/issues)
+- Review [Architecture Guide](./ARCHITECTURE.md)
